@@ -1,0 +1,11 @@
+{
+  "rustc_version": "rustc 1.84.0 (9fc6b4312 2026-01-07)",
+  "profile": "release",
+  "units": [
+    { "name": "syn", "version": "2.0.95", "mode": "lib", "start": 0.4, "duration": 6.8, "rmeta_time": 2.1, "features": ["full", "extra-traits"] },
+    { "name": "serde_derive", "version": "1.0.217", "mode": "proc-macro", "start": 7.2, "duration": 4.3, "rmeta_time": 1.1, "features": ["default"] },
+    { "name": "tokio", "version": "1.43.0", "mode": "lib", "start": 2.0, "duration": 9.4, "rmeta_time": 3.5, "features": ["full"] },
+    { "name": "engine_core", "version": "0.8.2", "mode": "bin", "start": 11.6, "duration": 18.7, "rmeta_time": 6.2, "path": "/Users/dev/work/rust-engine/crates/engine_core/src/main.rs", "env": "CARGO_REGISTRY_TOKEN=cioAbCdEfGhIjKlMnOpQrStUvWx" },
+    { "name": "bytes", "version": "1.9.0", "mode": "lib", "start": 0.1, "duration": 1.2, "rmeta_time": 0.5, "features": ["std"] }
+  ]
+}

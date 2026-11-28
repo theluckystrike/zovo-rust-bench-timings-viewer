@@ -1,0 +1,287 @@
+{
+  "name": "zovo-rust-bench-timings-viewer",
+  "displayName": "Rust Bench & Timings Viewer",
+  "description": "Inspect Rust cargo timings, Criterion.rs benchmark estimates and cargo-bloat JSON reports offline: slow crates, regressions, binary bloat and leaks.",
+  "version": "0.1.0",
+  "publisher": "zovo",
+  "license": "MIT",
+  "icon": "icon.png",
+  "galleryBanner": {
+    "color": "#0F172A",
+    "theme": "dark"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/theluckystrike/zovo-rust-bench-timings-viewer"
+  },
+  "bugs": {
+    "url": "https://github.com/theluckystrike/zovo-rust-bench-timings-viewer/issues"
+  },
+  "homepage": "https://github.com/theluckystrike/zovo-rust-bench-timings-viewer#readme",
+  "engines": {
+    "vscode": "^1.75.0"
+  },
+  "categories": [
+    "Other",
+    "Visualization"
+  ],
+  "keywords": [
+    "rust",
+    "cargo-timings",
+    "criterion",
+    "cargo-bloat",
+    "benchmark",
+    "profiler",
+    "compile-time",
+    "binary-size",
+    "rust-analyzer",
+    "offline"
+  ],
+  "main": "./src/extension.js",
+  "activationEvents": [
+    "onUri",
+    "onCustomEditor:zovo-rustbench.viewer"
+  ],
+  "capabilities": {
+    "untrustedWorkspaces": {
+      "supported": true
+    },
+    "virtualWorkspaces": true
+  },
+  "contributes": {
+    "customEditors": [
+      {
+        "viewType": "zovo-rustbench.viewer",
+        "displayName": "Rust Bench & Timings Viewer",
+        "selector": [
+          { "filenamePattern": "*.cargo-timings.json" },
+          { "filenamePattern": "*.criterion.json" },
+          { "filenamePattern": "*.cargo-bloat.json" },
+          { "filenamePattern": "*.rustbench.json" }
+        ],
+        "priority": "default"
+      }
+    ],
+    "commands": [
+      {
+        "command": "zovoRustBench.openWith",
+        "title": "Open in Rust Bench & Timings Viewer",
+        "category": "Rust Bench & Timings Viewer",
+        "icon": "$(graph)"
+      },
+      {
+        "command": "zovoRustBench.openSample",
+        "title": "Open the Sample Cargo Timings",
+        "category": "Rust Bench & Timings Viewer"
+      },
+      {
+        "command": "zovoRustBench.openWalkthrough",
+        "title": "Get Started",
+        "category": "Rust Bench & Timings Viewer"
+      },
+      {
+        "command": "zovoRustBench.moreViewers",
+        "title": "More free tools by Zovo",
+        "category": "Rust Bench & Timings Viewer"
+      },
+      {
+        "command": "zovoRustBench.supportDeveloper",
+        "title": "Support the developer",
+        "category": "Rust Bench & Timings Viewer"
+      },
+      {
+        "command": "zovoRustBench.auditRustBench",
+        "title": "Audit Rust bench or timings (Pro, 1 free try)",
+        "category": "Rust Bench & Timings Viewer"
+      },
+      {
+        "command": "zovoRustBench.diffRustBench",
+        "title": "Compare two Rust bench traces (Pro, 1 free try)",
+        "category": "Rust Bench & Timings Viewer"
+      },
+      {
+        "command": "zovoRustBench.exportRustBenchInventory",
+        "title": "Export Rust bench inventory (Pro, 1 free try)",
+        "category": "Rust Bench & Timings Viewer"
+      },
+      {
+        "command": "zovoRustBench.zovoPro.auditRustBench",
+        "title": "Zovo Pro: Audit Rust bench or timings"
+      },
+      {
+        "command": "zovoRustBench.zovoPro.diffRustBench",
+        "title": "Zovo Pro: Compare two Rust bench traces"
+      },
+      {
+        "command": "zovoRustBench.zovoPro.exportRustBenchInventory",
+        "title": "Zovo Pro: Export Rust bench inventory"
+      },
+      {
+        "command": "zovoRustBench.zovoTitle.auditRustBench",
+        "title": "Zovo Pro: Audit Rust bench or timings"
+      },
+      {
+        "command": "zovoRustBench.zovoTitle.diffRustBench",
+        "title": "Zovo Pro: Compare two Rust bench traces"
+      },
+      {
+        "command": "zovoRustBench.zovoTitle.exportRustBenchInventory",
+        "title": "Zovo Pro: Export Rust bench inventory"
+      },
+      {
+        "command": "zovoRustBench.getPro",
+        "title": "Get Zovo Pro (USD 19 once, all Zovo extensions)",
+        "category": "Zovo Pro"
+      },
+      {
+        "command": "zovoRustBench.payWithPayPal",
+        "title": "Pay for Zovo Pro with PayPal (USD 19, team of 5 USD 59)",
+        "category": "Zovo Pro"
+      },
+      {
+        "command": "zovoRustBench.unlockWithSponsors",
+        "title": "I already paid: activate with GitHub Sponsors",
+        "category": "Zovo Pro"
+      },
+      {
+        "command": "zovoRustBench.enterLicenseKey",
+        "title": "Enter Zovo Pro license key",
+        "category": "Zovo Pro"
+      },
+      {
+        "command": "zovoRustBench.removeLicense",
+        "title": "Remove Zovo Pro from this editor",
+        "category": "Zovo Pro"
+      },
+      {
+        "command": "zovoRustBench.payByCard",
+        "title": "Pay for Zovo Pro by card (USD 19)",
+        "category": "Zovo Pro"
+      },
+      {
+        "command": "zovoRustBench.enterKey",
+        "title": "Enter a key",
+        "category": "Zovo Pro"
+      }
+    ],
+    "menus": {
+      "editor/title": [
+        {
+          "command": "zovoRustBench.zovoTitle.auditRustBench",
+          "when": "activeCustomEditorId == 'zovo-rustbench.viewer' && config.zovoRustBench.showProTools",
+          "group": "zovoPro@1"
+        },
+        {
+          "command": "zovoRustBench.zovoTitle.diffRustBench",
+          "when": "activeCustomEditorId == 'zovo-rustbench.viewer' && config.zovoRustBench.showProTools",
+          "group": "zovoPro@2"
+        },
+        {
+          "command": "zovoRustBench.zovoTitle.exportRustBenchInventory",
+          "when": "activeCustomEditorId == 'zovo-rustbench.viewer' && config.zovoRustBench.showProTools",
+          "group": "zovoPro@3"
+        }
+      ],
+      "explorer/context": [
+        {
+          "command": "zovoRustBench.openWith",
+          "when": "resourceFilename =~ /\\.(cargo-timings|criterion|cargo-bloat|rustbench)\\.json$/i && !explorerResourceIsFolder",
+          "group": "navigation@9"
+        },
+        {
+          "command": "zovoRustBench.zovoPro.auditRustBench",
+          "when": "resourceFilename =~ /\\.(cargo-timings|criterion|cargo-bloat|rustbench)\\.json$/i && !explorerResourceIsFolder && config.zovoRustBench.showProTools",
+          "group": "zovoPro@1"
+        },
+        {
+          "command": "zovoRustBench.zovoPro.diffRustBench",
+          "when": "resourceFilename =~ /\\.(cargo-timings|criterion|cargo-bloat|rustbench)\\.json$/i && !explorerResourceIsFolder && config.zovoRustBench.showProTools",
+          "group": "zovoPro@2"
+        },
+        {
+          "command": "zovoRustBench.zovoPro.exportRustBenchInventory",
+          "when": "resourceFilename =~ /\\.(cargo-timings|criterion|cargo-bloat|rustbench)\\.json$/i && !explorerResourceIsFolder && config.zovoRustBench.showProTools",
+          "group": "zovoPro@3"
+        }
+      ],
+      "commandPalette": [
+        { "command": "zovoRustBench.auditRustBench", "when": "config.zovoRustBench.showProTools" },
+        { "command": "zovoRustBench.diffRustBench", "when": "config.zovoRustBench.showProTools" },
+        { "command": "zovoRustBench.exportRustBenchInventory", "when": "config.zovoRustBench.showProTools" },
+        { "command": "zovoRustBench.zovoPro.auditRustBench", "when": "false" },
+        { "command": "zovoRustBench.zovoPro.diffRustBench", "when": "false" },
+        { "command": "zovoRustBench.zovoPro.exportRustBenchInventory", "when": "false" },
+        { "command": "zovoRustBench.zovoTitle.auditRustBench", "when": "false" },
+        { "command": "zovoRustBench.zovoTitle.diffRustBench", "when": "false" },
+        { "command": "zovoRustBench.zovoTitle.exportRustBenchInventory", "when": "false" }
+      ]
+    },
+    "configuration": {
+      "title": "Rust Bench & Timings Viewer",
+      "properties": {
+        "zovoRustBench.maxFileMB": {
+          "type": "number",
+          "default": 64,
+          "minimum": 1,
+          "maximum": 512,
+          "description": "Cargo timings, Criterion benchmark and cargo-bloat JSON files up to this size open in Rust Bench & Timings Viewer."
+        },
+        "zovoRustBench.pageSize": {
+          "type": "number",
+          "default": 100,
+          "minimum": 20,
+          "maximum": 500,
+          "description": "Parsed crates, benchmarks, symbols and findings shown on one page."
+        },
+        "zovoRustBench.showProTools": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show the Zovo Pro tools (Rust audit, benchmark diff and inventory export) in the Command Palette, the Explorer menu, the editor title menu and the viewer toolbar. Everything free stays visible."
+        },
+        "zovoRustBench.askForRating": {
+          "type": "boolean",
+          "default": true,
+          "description": "Ask once for a store rating after 3 Rust timing or benchmark files open without an error across 2 days. Choosing No thanks never asks again. Nothing is sent anywhere."
+        },
+        "zovoRustBench.showSupportLinks": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show the small Rate, More free tools and Zovo Pro links at the bottom of the viewer. Nothing is sent anywhere."
+        },
+        "zovo.rustbench.trial.enabled": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show the 7-day Zovo Pro trial button in the Pro panel."
+        }
+      }
+    },
+    "walkthroughs": [
+      {
+        "id": "zovoRustBench.start",
+        "title": "Get started with Rust Bench & Timings Viewer",
+        "description": "Inspect Cargo timings, Criterion.rs benchmarks and cargo-bloat JSON reports offline in VS Code.",
+        "steps": [
+          {
+            "id": "open",
+            "title": "Open a Rust timings or benchmark file",
+            "description": "Click any .cargo-timings.json, .criterion.json or .cargo-bloat.json file in the Explorer, or run Open in Rust Bench & Timings Viewer.\n[Open the sample Cargo timings](command:zovoRustBench.openSample)",
+            "media": {
+              "image": "images/screenshot.png",
+              "altText": "A .cargo-timings.json file open in the viewer showing slow crate builds, proc-macro bottlenecks, stats and findings."
+            },
+            "completionEvents": [
+              "onCommand:zovoRustBench.openSample"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "scripts": {
+    "test": "node scripts/test.js",
+    "package": "npx -y @vscode/vsce@3 package --no-dependencies"
+  },
+  "sponsor": {
+    "url": "https://github.com/sponsors/theluckystrike/sponsorships?tier_id=679878"
+  }
+}

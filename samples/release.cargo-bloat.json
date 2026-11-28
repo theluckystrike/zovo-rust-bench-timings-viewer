@@ -1,0 +1,9 @@
+{
+  "file-size": 8421376,
+  "text-section-size": 3145728,
+  "functions": [
+    { "crate": "regex_automata", "name": "regex_automata::meta::strategy::Core::search_half", "size": 1124000 },
+    { "crate": "serde_json", "name": "serde_json::de::Deserializer::parse_value", "size": 384000 },
+    { "crate": "std", "name": "std::fmt::write", "size": 96200 }
+  ]
+}

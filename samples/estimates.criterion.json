@@ -1,0 +1,18 @@
+{
+  "benchmarks": [
+    {
+      "id": "parser/parse_large_json",
+      "group": "parser",
+      "median": { "point_estimate": 428500 },
+      "std_dev": { "point_estimate": 82400 },
+      "change": { "median": { "point_estimate": 0.162 } }
+    },
+    {
+      "id": "router/match_1000_routes",
+      "group": "router",
+      "median": { "point_estimate": 14200 },
+      "std_dev": { "point_estimate": 620 },
+      "change": { "median": { "point_estimate": -0.041 } }
+    }
+  ]
+}
